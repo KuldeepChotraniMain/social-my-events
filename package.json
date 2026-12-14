@@ -1,0 +1,16 @@
+{
+  "name": "social-my-events",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node site.js --serve",
+    "build": "node site.js",
+    "preview": "node site.js --serve",
+    "refresh:feed": "node refresh-feed.js && npm run build",
+    "test": "npm run build && node --test site.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
