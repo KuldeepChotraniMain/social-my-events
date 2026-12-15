@@ -11,7 +11,7 @@ Feed reels play in the site’s video player. Save each original MP4 in `public/
 
 ## Before going live
 
-The Reviews page links to public client reels and an Instagram highlight. Update the couple entries in `src/reviews.js` when approved quotes, ratings or video files are available. Put local clips and captions in `public/videos/`.
+Client review reels in `src/reviews.js` use the same player and video directory as the Feed. Use the review reel ID for the filenames. Update the featured couple entries in `src/reviews.js` when approved quotes, ratings or video files are available. Put featured couple clips and captions in `public/videos/`.
 
 The booking number is +91 96641 66262. Links in `src/pages.js` and the form in `public/main.js` prepare WhatsApp messages. The visitor sends the message from WhatsApp. No booking or payment is recorded on this site.
 

@@ -5,8 +5,13 @@ export const reviews = [
 ]
 
 export const reviewReels = [
-  { id: 'DgkRXSvhH8G', image: '/images/ig-4.jpg', title: 'Rab Di Reet' },
-  { id: 'DeZTlbATUoA', image: '/images/review-highlight.jpg', title: 'Client review' },
+  { id: 'DgkRXSvhH8G', image: '/images/ig-4.jpg', title: 'Rab Di Reet', audio: 'Original audio' },
+  {
+    id: 'DeZTlbATUoA',
+    image: '/images/review-highlight.jpg',
+    title: 'Client review',
+    audio: 'Hamza Malik, Zain Zohaib · Alfaaz',
+  },
 ]
 
 export const reviewHighlight = 'https://www.instagram.com/stories/highlights/17850712923632547/'

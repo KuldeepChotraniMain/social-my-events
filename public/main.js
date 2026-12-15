@@ -46,27 +46,44 @@ dialog.onkeydown = (e) => {
 
 const reelPlayer = $('#reel-player')
 const reelFrame = reelPlayer.querySelector('.reel-frame')
-const reelLink = reelPlayer.querySelector('a')
-for (const link of document.querySelectorAll('[data-reel]')) {
-  link.addEventListener('click', (event) => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !reelPlayer.showModal) return
-    event.preventDefault()
-    const player = document.createElement('iframe')
-    player.src = new URL('embed/', link.href).href
-    player.title = link.getAttribute('aria-label')
-    player.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'
-    player.allowFullscreen = true
-    reelFrame.replaceChildren(player)
-    reelLink.href = link.href
-    reelLink.hidden = false
-    reelPlayer.showModal()
-  })
+const reelProfile = reelPlayer.querySelector('.reel-profile')
+const reelAudio = reelProfile.querySelector('.reel-audio')
+const reelActions = reelPlayer.querySelector('.reel-social-actions')
+const reelEngagement = reelActions.querySelector('.reel-engagement')
+const reelCopy = reelActions.querySelector('.reel-copy')
+const reelCopyLabel = reelCopy.querySelector('span')
+const reelLink = reelPlayer.querySelector('.reel-original')
+
+function setReelDetails(url, audioCredit) {
+  reelProfile.hidden = !url
+  reelActions.hidden = !url
+  reelCopyLabel.textContent = 'Copy link'
+  reelAudio.textContent = audioCredit || ''
+  reelAudio.hidden = !audioCredit
+  reelLink.hidden = !url
+  for (const link of [reelLink, reelEngagement]) {
+    if (url) link.href = url
+    else link.removeAttribute('href')
+  }
 }
-for (const button of document.querySelectorAll('[data-feed-reel]')) {
+
+reelCopy.addEventListener('click', async () => {
+  const url = reelLink.href
+  let label = 'Copy unavailable'
+  try {
+    await navigator.clipboard.writeText(url)
+    label = 'Link copied'
+  } catch {
+    // The original reel link is also available below the player.
+  }
+  if (reelPlayer.open && reelLink.href === url) reelCopyLabel.textContent = label
+})
+
+for (const button of document.querySelectorAll('[data-local-reel]')) {
   button.addEventListener('click', () => {
     const poster = button.querySelector('img').src
     const label = button.getAttribute('aria-label')
-    const { video: mp4, webm } = button.dataset
+    const { video: mp4, webm, instagramUrl, audioCredit } = button.dataset
     const showUnavailable = () => {
       const cover = document.createElement('img')
       cover.src = poster
@@ -77,7 +94,7 @@ for (const button of document.querySelectorAll('[data-feed-reel]')) {
       reelFrame.replaceChildren(cover, message)
     }
 
-    reelLink.hidden = true
+    setReelDetails(instagramUrl, audioCredit)
     if (!mp4 && !webm) {
       showUnavailable()
       reelPlayer.showModal()
@@ -85,7 +102,7 @@ for (const button of document.querySelectorAll('[data-feed-reel]')) {
     }
 
     const video = document.createElement('video')
-    video.controls = true
+    video.controls = !instagramUrl
     video.playsInline = true
     video.poster = poster
     video.setAttribute('aria-label', label)
@@ -95,13 +112,31 @@ for (const button of document.querySelectorAll('[data-feed-reel]')) {
     const supportsWebm = webm && video.canPlayType('video/webm; codecs="vp8, opus"')
     video.src = supportsWebm ? webm : mp4 || webm
     reelFrame.replaceChildren(video)
+
+    const playVideo = () => {
+      video.play().catch(() => {
+        // The native controls remain available if the browser blocks playback.
+      })
+    }
+    if (instagramUrl) {
+      const play = document.createElement('button')
+      play.type = 'button'
+      play.className = 'reel-play'
+      play.textContent = 'Play reel'
+      play.addEventListener('click', () => {
+        video.controls = true
+        if (document.activeElement === play) video.focus({ preventScroll: true })
+        play.remove()
+        playVideo()
+      })
+      reelFrame.append(play)
+    }
+
     reelPlayer.showModal()
-    video.play().catch(() => {
-      // The native controls remain available if the browser blocks autoplay.
-    })
+    if (!instagramUrl) playVideo()
   })
 }
-reelPlayer.querySelector('button').addEventListener('click', () => reelPlayer.close())
+reelPlayer.querySelector('.reel-close').addEventListener('click', () => reelPlayer.close())
 reelPlayer.addEventListener('click', (event) => {
   if (event.target === reelPlayer) reelPlayer.close()
 })

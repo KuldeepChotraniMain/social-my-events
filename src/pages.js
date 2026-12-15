@@ -94,15 +94,26 @@ export function reviewContent(index) {
     </div>
   </article>`
 }
+function localReel(id, className, label, content, review) {
+  const video = `/videos/reels/${id}`
+  const mp4 = existsSync(new URL(`../public${video}.mp4`, import.meta.url)) ? ` data-video="${video}.mp4"` : ''
+  const webm = existsSync(new URL(`../public${video}.webm`, import.meta.url)) ? ` data-webm="${video}.webm"` : ''
+  const details = review ? ` data-instagram-url="https://www.instagram.com/reel/${id}/" data-audio-credit="${escape(review.audio || '')}"` : ''
+  return `<button class="${className}" type="button" data-local-reel="${id}"${mp4}${webm}${details} aria-haspopup="dialog" aria-label="${escape(label)}">${content}</button>`
+}
+
+function reviewReel(reel) {
+  const label = `Watch ${reel.title}`
+  const content = `<img loading="lazy" src="${reel.image}" alt=""><span>${icon('reel')} ${reel.title}</span>`
+  return localReel(reel.id, 'review-reel', label, content, reel)
+}
+
 function testimonials(full = false) {
   const tag = full ? 'h1' : 'h2'
   return `<section class="testimonials section" id="reviews">
     <div class="wrap">
       <div class="section-heading"><${tag}>Client <i>reviews.</i> ${heart}</${tag}></div>
-      <div class="review-reels">${reviewReels.map(reel => `
-        <a class="review-reel" href="https://www.instagram.com/reel/${reel.id}/" ${external} data-reel="${reel.id}" aria-label="Watch ${reel.title}">
-          <img loading="lazy" src="${reel.image}" alt=""><span>${icon('reel')} ${reel.title}</span>
-        </a>`).join('')}</div>
+      <div class="review-reels">${reviewReels.map(reviewReel).join('')}</div>
       <div class="actions review-highlight">
         <a class="inline-link" href="${reviewHighlight}" ${external}>Happy Client highlights ${icon('upRight')}</a>
         ${full ? '' : go('/reviews/', 'View reviews', 'next')}
@@ -112,16 +123,12 @@ function testimonials(full = false) {
   </section>`
 }
 function feedPost(post) {
-  const caption = escape(post.caption)
   const cover = `<img loading="lazy" src="${post.cover}" alt="">`
   const stats = `<span aria-hidden="true">${icon('about')}${post.likes} ${icon('contact')}${post.comments}</span>`
   if (post.video === false) {
-    return `<a class="ig-post" ${external} href="https://www.instagram.com/p/${post.id}/" aria-label="${caption}">${cover}${stats}</a>`
+    return `<a class="ig-post" ${external} href="https://www.instagram.com/p/${post.id}/" aria-label="${escape(post.caption)}">${cover}${stats}</a>`
   }
-  const video = `/videos/reels/${post.id}`
-  const mp4 = existsSync(new URL(`../public${video}.mp4`, import.meta.url)) ? ` data-video="${video}.mp4"` : ''
-  const webm = existsSync(new URL(`../public${video}.webm`, import.meta.url)) ? ` data-webm="${video}.webm"` : ''
-  return `<button class="ig-post" type="button" data-feed-reel="${post.id}"${mp4}${webm} aria-haspopup="dialog" aria-label="${caption}">${cover}${icon('reel')}${stats}</button>`
+  return localReel(post.id, 'ig-post', post.caption, `${cover}${icon('reel')}${stats}`)
 }
 
 function gallery(full = false) {
@@ -230,9 +237,21 @@ export function render(url) {
     html: `<header><div class="navbar">${brand}${navigation(active)}${book(s?.name)}</div></header>${navigation(active, true)}
     <main>${body}</main>${footer(active, s?.name)}
     <dialog id="reel-player" aria-label="Reel player">
-      <button aria-label="Close reel">${icon('close')}</button>
+      <button class="reel-close" aria-label="Close reel">${icon('close')}</button>
+      <div class="reel-profile" hidden>
+        <img src="/images/profile.jpg" alt="" loading="lazy">
+        <div><strong>@socialmyevents</strong><span class="reel-audio"></span></div>
+        <a class="button" href="${instagram}" ${external}>View profile</a>
+      </div>
       <div class="reel-frame"></div>
-      <a class="inline-link" ${external} hidden>Open on Instagram ${icon('upRight')}</a>
+      <div class="reel-social-actions" hidden>
+        <a class="inline-link reel-more" href="${instagram}reels/" ${external}>View more on Instagram ${icon('upRight')}</a>
+        <div class="reel-interactions">
+          <a class="reel-engagement" ${external}>${icon('about')} Likes &amp; comments</a>
+          <button class="reel-copy" type="button">${icon('upRight')} <span aria-live="polite">Copy link</span></button>
+        </div>
+      </div>
+      <a class="inline-link reel-original" ${external} hidden>Open on Instagram ${icon('upRight')}</a>
     </dialog>
     <dialog id="zoom" aria-label="Wedding photograph"><button class="close-photo" aria-label="Close photograph">${icon('close')}</button><img alt=""><button class="previous-photo" aria-label="Previous photograph">${icon('next')}</button><button class="next-photo" aria-label="Next photograph">${icon('next')}</button></dialog>`,
   }
