@@ -1647,5 +1647,15 @@ dialog .previous-photo {
   background: white;
 }
 #reel-player a { margin-top: 5px; }
+#reel-player a[hidden] { display: none; }
+.reel-frame video,
+.reel-frame img {
+  display: block;
+  width: min(390px, calc(90vw - 24px), calc((100svh - 100px) * 9 / 16));
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  background: #000;
+}
+.reel-frame p { margin: 8px 0 0; }
 .service img[src$="websites.webp"], .portfolio-photo img[src$="akshit-khushi.webp"] { object-position: center 45%; }
 .detail img[src$="websites.webp"] { object-fit: contain; background: #430e16; }

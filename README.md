@@ -4,7 +4,9 @@ Use Node 22.12 or newer. The build has no npm dependencies. All images and fonts
 
 - `npm run dev` builds the site and serves it at http://127.0.0.1:5188.
 - `npm run build` regenerates the 14 pages and a 404 page under `dist/`. Run it after editing files and refresh your browser. Deploy the contents of `dist/` at the domain root.
-- `npm run refresh:feed` reads the public [@socialmyevents profile](https://www.instagram.com/socialmyevents/) and its embed, saves up to six covers and post links, and rebuilds. It requires network access and curl. Instagram can change or restrict the embed. The website works from the saved snapshot without a connection to Instagram. The profile description is site copy. Viewers open each reel on Instagram.
+- `npm run refresh:feed` reads the public [@socialmyevents profile](https://www.instagram.com/socialmyevents/) and its embed, saves up to six covers and post IDs, and rebuilds. It requires network access and curl. The website works from the saved snapshot without a connection to Instagram.
+
+Feed reels play in the site’s video player. Save each original MP4 in `public/videos/reels/` using its ID from `src/feed.json` as the filename, such as `DgsjPJYBAPj.mp4`. Add a WebM version with VP8 video and Opus audio under the same ID for sound in VS Code’s integrated browser. Run `npm run build` after adding the files. If the feed is refreshed, add videos for any new reel IDs.
 - `npm test` checks the generated routes, assets and WhatsApp links.
 
 ## Before going live
@@ -13,4 +15,4 @@ The Reviews page links to public client reels and an Instagram highlight. Update
 
 The booking number is +91 96641 66262. Links in `src/pages.js` and the form in `public/main.js` prepare WhatsApp messages. The visitor sends the message from WhatsApp. No booking or payment is recorded on this site.
 
-The service descriptions are in `src/services.js`. The photos and reel covers are from the public Instagram accounts supplied by the studio. The website, e-invite and save-the-date previews show the Akshit & Khushi project. Instagram reels open in an on-demand player with a link to the original post.
+The service descriptions are in `src/services.js`. The photos and reel covers are from the public Instagram accounts supplied by the studio. The website, e-invite and save-the-date previews show the Akshit & Khushi project.

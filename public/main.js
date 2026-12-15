@@ -58,14 +58,58 @@ for (const link of document.querySelectorAll('[data-reel]')) {
     player.allowFullscreen = true
     reelFrame.replaceChildren(player)
     reelLink.href = link.href
+    reelLink.hidden = false
     reelPlayer.showModal()
+  })
+}
+for (const button of document.querySelectorAll('[data-feed-reel]')) {
+  button.addEventListener('click', () => {
+    const poster = button.querySelector('img').src
+    const label = button.getAttribute('aria-label')
+    const { video: mp4, webm } = button.dataset
+    const showUnavailable = () => {
+      const cover = document.createElement('img')
+      cover.src = poster
+      cover.alt = label
+      const message = document.createElement('p')
+      message.setAttribute('role', 'status')
+      message.textContent = 'This reel is currently unavailable.'
+      reelFrame.replaceChildren(cover, message)
+    }
+
+    reelLink.hidden = true
+    if (!mp4 && !webm) {
+      showUnavailable()
+      reelPlayer.showModal()
+      return
+    }
+
+    const video = document.createElement('video')
+    video.controls = true
+    video.playsInline = true
+    video.poster = poster
+    video.setAttribute('aria-label', label)
+    video.addEventListener('error', () => {
+      if (reelPlayer.open && reelFrame.contains(video)) showUnavailable()
+    })
+    const supportsWebm = webm && video.canPlayType('video/webm; codecs="vp8, opus"')
+    video.src = supportsWebm ? webm : mp4 || webm
+    reelFrame.replaceChildren(video)
+    reelPlayer.showModal()
+    video.play().catch(() => {
+      // The native controls remain available if the browser blocks autoplay.
+    })
   })
 }
 reelPlayer.querySelector('button').addEventListener('click', () => reelPlayer.close())
 reelPlayer.addEventListener('click', (event) => {
   if (event.target === reelPlayer) reelPlayer.close()
 })
-reelPlayer.addEventListener('close', () => reelFrame.replaceChildren())
+reelPlayer.addEventListener('close', () => {
+  if (reelPlayer.open) return
+  reelFrame.querySelector('video')?.pause()
+  reelFrame.replaceChildren()
+})
 
 function enableSwipe(element, move) {
   let start

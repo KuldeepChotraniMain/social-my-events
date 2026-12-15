@@ -32,6 +32,7 @@ if (process.argv.includes('--serve')) {
     '.webp': 'image/webp',
     '.woff2': 'font/woff2',
     '.mp4': 'video/mp4',
+    '.webm': 'video/webm',
     '.vtt': 'text/vtt',
   }
   createServer((request, response) => {
@@ -47,7 +48,7 @@ if (process.argv.includes('--serve')) {
     }
     response.setHeader('Content-Type', types[extname(file)] || 'application/octet-stream')
     const size = statSync(file).size
-    // Safari requests byte ranges when starting and seeking testimonial videos.
+    // Browsers request byte ranges when starting or seeking videos.
     response.setHeader('Accept-Ranges', 'bytes')
     const range = request.headers.range?.match(/^bytes=(\d+)-(\d*)$/)
     const start = range ? Number(range[1]) : 0

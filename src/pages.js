@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import { services } from './services.js'
 import { projects } from './projects.js'
 import { reviews, reviewReels, reviewHighlight } from './reviews.js'
@@ -110,6 +111,19 @@ function testimonials(full = false) {
     </div>
   </section>`
 }
+function feedPost(post) {
+  const caption = escape(post.caption)
+  const cover = `<img loading="lazy" src="${post.cover}" alt="">`
+  const stats = `<span aria-hidden="true">${icon('about')}${post.likes} ${icon('contact')}${post.comments}</span>`
+  if (post.video === false) {
+    return `<a class="ig-post" ${external} href="https://www.instagram.com/p/${post.id}/" aria-label="${caption}">${cover}${stats}</a>`
+  }
+  const video = `/videos/reels/${post.id}`
+  const mp4 = existsSync(new URL(`../public${video}.mp4`, import.meta.url)) ? ` data-video="${video}.mp4"` : ''
+  const webm = existsSync(new URL(`../public${video}.webm`, import.meta.url)) ? ` data-webm="${video}.webm"` : ''
+  return `<button class="ig-post" type="button" data-feed-reel="${post.id}"${mp4}${webm} aria-haspopup="dialog" aria-label="${caption}">${cover}${icon('reel')}${stats}</button>`
+}
+
 function gallery(full = false) {
   return `<section class="section wrap gallery ${full ? 'profile' : ''}">
     ${
@@ -122,7 +136,7 @@ function gallery(full = false) {
     </div><div class="ig-tabs"><span>${icon('feed')} Posts</span><a href="${instagram}reels/" ${external}>${icon('reel')} Reels</a></div>`
         : `<div class="section-heading">${kicker('On Instagram')}<h2>On the <i>feed.</i></h2>${go('/feed/', '@socialmyevents')}</div>`
     }
-    <div class="ig-grid">${feed.media.map((p) => `<a class="ig-post" ${external} href="https://www.instagram.com/${p.video === false ? 'p' : 'reel'}/${p.id}/" ${p.video === false ? '' : `data-reel="${p.id}"`} aria-label="${escape(p.caption)}"><img loading="lazy" src="${p.cover}" alt="${escape(p.caption)}">${p.video === false ? '' : icon('reel')}<span>${icon('about')}${p.likes} ${icon('contact')}${p.comments}</span></a>`).join('')}</div>
+    <div class="ig-grid">${feed.media.map(feedPost).join('')}</div>
     <div class="actions">${full ? `<a class="button" ${external} href="${instagram}">${icon('instagram')} See more on Instagram</a>` : go('/feed/', 'View our feed', 'next')}</div>
   </section>`
 }
@@ -215,10 +229,10 @@ export function render(url) {
     description: s?.intro,
     html: `<header><div class="navbar">${brand}${navigation(active)}${book(s?.name)}</div></header>${navigation(active, true)}
     <main>${body}</main>${footer(active, s?.name)}
-    <dialog id="reel-player" aria-label="Instagram reel">
+    <dialog id="reel-player" aria-label="Reel player">
       <button aria-label="Close reel">${icon('close')}</button>
       <div class="reel-frame"></div>
-      <a class="inline-link" ${external}>Open on Instagram ${icon('upRight')}</a>
+      <a class="inline-link" ${external} hidden>Open on Instagram ${icon('upRight')}</a>
     </dialog>
     <dialog id="zoom" aria-label="Wedding photograph"><button class="close-photo" aria-label="Close photograph">${icon('close')}</button><img alt=""><button class="previous-photo" aria-label="Previous photograph">${icon('next')}</button><button class="next-photo" aria-label="Next photograph">${icon('next')}</button></dialog>`,
   }
