@@ -6,7 +6,7 @@ Use Node 22.12 or newer. The build has no npm dependencies. All images and fonts
 - `npm run build` regenerates the 14 pages and a 404 page under `dist/`. Run it after editing files and refresh your browser. Deploy the contents of `dist/` at the domain root.
 - `npm run refresh:feed` reads the public [@socialmyevents profile](https://www.instagram.com/socialmyevents/) and its embed, saves up to six covers and post IDs, and rebuilds. It requires network access and curl. The website works from the saved snapshot without a connection to Instagram.
 
-Feed reels play in the site’s video player. Save each original MP4 in `public/videos/reels/` using its ID from `src/feed.json` as the filename, such as `DgsjPJYBAPj.mp4`. Add a WebM version with VP8 video and Opus audio under the same ID for sound in VS Code’s integrated browser. Run `npm run build` after adding the files. If the feed is refreshed, add videos for any new reel IDs.
+Feed reels play in the site’s video player. Save each original H.264/AAC MP4 in `public/videos/reels/` using its ID from `src/feed.json` as the filename, such as `DgsjPJYBAPj.mp4`. The player prefers that file when the browser supports its audio. Add a WebM version with VP8 video and Opus audio under the same ID for browsers such as VS Code’s integrated browser. Encode the WebM from the best source available without resizing it. Run `npm run build` after adding the files. If the feed is refreshed, add videos for any new reel IDs.
 - `npm test` checks the generated routes, assets and WhatsApp links.
 
 ## Before going live

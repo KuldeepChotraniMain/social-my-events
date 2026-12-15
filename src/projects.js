@@ -1,5 +1,5 @@
 const instagramProjects = [
-  ['rabhdireet', '#RabhDiReet'],
+  ['rabhdireet', 'Sourabh and Reet', 'https://www.instagram.com/rabhdireet?knvt=cXJpaGo5M2dyaWJl'],
   ['varungotpreettyserious', 'Varun & Preet'],
   ['themistyrouslove', 'Mihir & Sristy'],
   ['jabsushimetcholebhature', 'Sid & Kamna'],
@@ -7,10 +7,10 @@ const instagramProjects = [
 ]
 
 export const projects = [
-  ...instagramProjects.map(([handle, name]) => ({
+  ...instagramProjects.map(([handle, name, href]) => ({
     name,
     label: '@' + handle,
-    href: 'https://www.instagram.com/' + handle + '/',
+    href: href || 'https://www.instagram.com/' + handle + '/',
     image: '/images/work/' + handle + '.jpg',
     action: 'View Instagram profile',
   })),

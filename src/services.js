@@ -5,6 +5,8 @@ export const services = [
     short: 'Content Creation',
     image: 'content',
     alt: 'Guests gather around a bride during a wedding celebration',
+    cardImage: 'wedding-content-creation-card',
+    cardAlt: 'Bride and groom raise their joined hands amid flowers, confetti and colourful smoke',
     intro: 'Candid clips, behind-the-scenes moments and wedding reels for your socials.',
     detail:
       'Your best friend fixing your dupatta. Your cousins practising in the hallway. We film the little scenes around the big moments and turn them into vertical videos you can share.',
@@ -23,6 +25,8 @@ export const services = [
     short: 'Wedding E-Invites',
     image: 'invites',
     alt: 'The sealed note on Akshit and Khushi’s digital invitation',
+    cardImage: 'wedding-e-invites-card',
+    cardAlt: 'A maroon wedding invitation envelope with gold floral details and a lotus seal',
     intro: 'Personalised PDF and video invitations, ready to send on WhatsApp.',
     detail:
       'Give your guests a first glimpse of the celebration. Choose an illustrated PDF they can keep on their phones or a video invitation that brings your story to life with music and motion.',
@@ -41,6 +45,8 @@ export const services = [
     short: 'Wedding Websites',
     image: 'websites',
     alt: 'Akshit and Khushi’s wedding website with temple artwork and a countdown',
+    cardImage: 'wedding-websites-card',
+    cardAlt: 'A laptop displaying a wedding countdown beside red roses and a brass lamp',
     intro: 'One link for your story, function timings, venues and guest information.',
     detail:
       'Give the family group chat a break. We design a mobile-friendly home for all your wedding details, so guests can find their way from the mehendi to the reception.',
@@ -62,6 +68,8 @@ export const services = [
     short: 'Save the Dates',
     image: 'dates',
     alt: 'Akshit and Khushi’s Save the Date calendar',
+    cardImage: 'save-the-dates-card',
+    cardAlt: 'A floral January 2027 wedding calendar with the 25th and 26th highlighted',
     intro: 'A photo or video announcement that gets your date on every calendar.',
     detail:
       'You’ve picked the day. Now tell your people. We’ll create a short announcement with your names, date and a hint of what’s to come, even if the rest is still a work in progress.',
@@ -77,6 +85,8 @@ export const services = [
     short: 'Photography',
     image: 'photography',
     alt: 'A bride and groom facing each other beneath a floral mandap',
+    cardImage: 'wedding-photography-card',
+    cardAlt: 'A bride in red and a groom in cream smile at each other outdoors',
     intro: 'Wedding photographers for portraits, rituals and everything in between.',
     detail:
       'We arrange photographers around your wedding schedule. Alongside the family portraits and the ceremony, make room for the spontaneous hugs, proud glances and very competitive dancing.',
@@ -97,6 +107,8 @@ export const services = [
     name: 'Party & Event Coverage',
     image: 'party',
     alt: 'Wedding guests dancing beneath a decorated canopy',
+    cardImage: 'party-and-event-coverage-card',
+    cardAlt: 'Party guests dancing under red nightclub lights',
     intro: 'Candid clips, behind-the-scenes moments and social reels for parties and other events.',
     detail: 'Book a content creator for a birthday, private party or any other event. We follow the moments you want to remember, from guest arrivals and surprises to the last song on the dance floor.',
     steps: [
@@ -110,6 +122,8 @@ export const services = [
     name: 'Bridal Content for Makeup Artists',
     image: 'bride',
     alt: 'A bride in an embroidered lehenga',
+    cardImage: 'bridal-content-card',
+    cardAlt: 'Bridal makeup portrait with a blue embroidered outfit and statement jewellery',
     intro: 'Behind-the-scenes clips, close-ups and reveal reels of your bridal looks.',
     detail: 'Makeup artists can book us to film their bride at the wedding or another event. With the bride’s permission, we capture the details of your work, the getting-ready moments and the finished look for your portfolio and socials.',
     steps: [
@@ -124,6 +138,8 @@ export const services = [
     short: 'Same Day Edit',
     image: 'edit',
     alt: 'Preet and Varun sitting together during their wedding',
+    cardImage: 'same-day-edit-card',
+    cardAlt: 'A videographer edits footage on a laptop beside an ongoing wedding celebration',
     intro: 'A highlight film edited at your venue, ready by the end of your wedding.',
     detail:
       'Our editor works at the venue, collecting photos and footage directly from your photography team throughout the day. By the end of the wedding, you have a highlight video to watch together while everyone’s still there.',

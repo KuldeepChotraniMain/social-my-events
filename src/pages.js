@@ -25,6 +25,8 @@ const brand = `<a class="brand" href="/" aria-label="Social My Events home"><svg
 const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;')
 const photo = (name, alt, eager = false) =>
   `<img src="/images/${name}.webp" alt="${escape(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}>`
+const servicePhoto = (service, eager) =>
+  photo(service.cardImage || service.image, service.cardAlt || service.alt, eager)
 const go = (href, text, symbol = 'upRight') =>
   `<a href="${href}" class="inline-link">${text}${icon(symbol)}</a>`
 const kicker = (text) => `<span class="kicker">${text}</span>`
@@ -72,13 +74,15 @@ function catalogue(full = false) {
     <div class="cards">${services
       .map(
         (s, i) => `<a class="service" href="${servicePath(s)}" data-reveal>
-      <div>${photo(s.image, s.alt, full && i < 3)}</div>
+      <div>${servicePhoto(s, full && i < 3)}</div>
       <h3>${s.name}${icon('upRight')}</h3><p>${s.intro}</p></a>`,
       )
       .join('')}</div>
     <div class="actions">${full ? book() : go('/services/', 'All services', 'next')}</div>
   </section>`
 }
+const projectCardText = (name, label) => `<h3>${escape(name)} ${icon('upRight')}</h3><p>${escape(label)}</p>`
+
 export function reviewContent(index) {
   const r = reviews[index]
   const poster = r.poster || (r.image ? '/images/' + r.image + '.webp' : '')
@@ -87,7 +91,9 @@ export function reviewContent(index) {
       ? `<video controls playsinline preload="metadata" ${poster ? `poster="${poster}"` : ''} src="${r.video}">${r.captions ? `<track default src="${r.captions}" kind="captions" srclang="en">` : ''}</video>`
       : poster ? `<img loading="lazy" src="${poster}" alt="">` : ''}
     <div>
-      <h3>${escape(r.couple)}</h3>
+      ${r.href
+        ? `<a class="portfolio-card couple-link" href="${r.href}" ${external}>${projectCardText(r.couple, r.label)}</a>`
+        : `<h3>${escape(r.couple)}</h3>`}
       ${r.rating ? `<span class="rating" aria-label="${r.rating} stars">${'★'.repeat(r.rating)}</span>` : ''}
       ${r.quote ? `<blockquote>“${escape(r.quote)}”</blockquote>` : ''}
       ${r.profile ? `<a class="inline-link" href="${r.profile}" ${external}>See their wedding ${icon('upRight')}</a>` : ''}
@@ -118,7 +124,7 @@ function testimonials(full = false) {
         <a class="inline-link" href="${reviewHighlight}" ${external}>Happy Client highlights ${icon('upRight')}</a>
         ${full ? '' : go('/reviews/', 'View reviews', 'next')}
       </div>
-      ${full ? `<h2 class="couples-heading">Featured couples</h2><div class="couple-reviews">${reviews.map((_,i) => reviewContent(i)).join('')}</div>` : ''}
+      ${full ? `<h2 class="couples-heading" id="featured-couples">Featured couples</h2><div class="couple-reviews">${reviews.map((_,i) => reviewContent(i)).join('')}</div>` : ''}
     </div>
   </section>`
 }
@@ -154,8 +160,7 @@ function portfolio() {
       <a class="portfolio-card" href="${project.href}" ${external}
         aria-label="${project.action} for ${escape(project.name)}">
         <div class="portfolio-photo"><img loading="lazy" src="${project.image}" alt=""></div>
-        <h3>${escape(project.name)} ${icon('upRight')}</h3>
-        <p>${escape(project.label)}</p>
+        ${projectCardText(project.name, project.label)}
       </a>`).join('')}</div>
   </section>`
 }
@@ -166,7 +171,7 @@ function feature() {
 }
 function detail(s) {
   const next = services[(services.indexOf(s) + 1) % services.length]
-  return `<section class="wrap split section detail"><div class="portrait">${photo(s.image, s.alt, true)}</div><div>
+  return `<section class="wrap split section detail"><div class="portrait">${servicePhoto(s, true)}</div><div>
     ${go('/services/', 'All services', 'next')}
     <h1>${s.name.slice(0, s.name.lastIndexOf(' '))} <i>${s.name.split(' ').at(-1)}</i></h1>
     <p>${s.detail}</p>${book(s.name)}

@@ -109,8 +109,9 @@ for (const button of document.querySelectorAll('[data-local-reel]')) {
     video.addEventListener('error', () => {
       if (reelPlayer.open && reelFrame.contains(video)) showUnavailable()
     })
-    const supportsWebm = webm && video.canPlayType('video/webm; codecs="vp8, opus"')
-    video.src = supportsWebm ? webm : mp4 || webm
+    const canPlayMp4WithAudio = mp4 && video.canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"')
+    const canPlayWebm = webm && video.canPlayType('video/webm; codecs="vp8, opus"')
+    video.src = canPlayMp4WithAudio || !canPlayWebm ? mp4 || webm : webm
     reelFrame.replaceChildren(video)
 
     const playVideo = () => {
