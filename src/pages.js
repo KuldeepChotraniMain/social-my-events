@@ -86,18 +86,21 @@ const projectCardText = (name, label) => `<h3>${escape(name)} ${icon('upRight')}
 export function reviewContent(index) {
   const r = reviews[index]
   const poster = r.poster || (r.image ? '/images/' + r.image + '.webp' : '')
+  const image = !r.video && poster
+    ? `<div class="portfolio-photo couple-photo"><img loading="lazy" src="${poster}" alt=""></div>`
+    : ''
+  const detail = [
+    r.rating ? `<span class="rating" aria-label="${r.rating} stars">${'★'.repeat(r.rating)}</span>` : '',
+    r.quote ? `<blockquote>“${escape(r.quote)}”</blockquote>` : '',
+    r.profile ? `<a class="inline-link" href="${r.profile}" ${external}>See their wedding ${icon('upRight')}</a>` : '',
+  ].join('')
   return `<article class="couple-review">
     ${r.video
       ? `<video controls playsinline preload="metadata" ${poster ? `poster="${poster}"` : ''} src="${r.video}">${r.captions ? `<track default src="${r.captions}" kind="captions" srclang="en">` : ''}</video>`
-      : poster ? `<img loading="lazy" src="${poster}" alt="">` : ''}
-    <div>
-      ${r.href
-        ? `<a class="portfolio-card couple-link" href="${r.href}" ${external}>${projectCardText(r.couple, r.label)}</a>`
-        : `<h3>${escape(r.couple)}</h3>`}
-      ${r.rating ? `<span class="rating" aria-label="${r.rating} stars">${'★'.repeat(r.rating)}</span>` : ''}
-      ${r.quote ? `<blockquote>“${escape(r.quote)}”</blockquote>` : ''}
-      ${r.profile ? `<a class="inline-link" href="${r.profile}" ${external}>See their wedding ${icon('upRight')}</a>` : ''}
-    </div>
+      : ''}
+    ${r.href
+      ? `<a class="portfolio-card couple-link" href="${escape(r.href)}" ${external}>${image}<div class="couple-summary">${projectCardText(r.couple, r.label)}</div></a>${detail ? `<div class="couple-summary">${detail}</div>` : ''}`
+      : `${image}<div class="couple-summary"><h3>${escape(r.couple)}</h3>${detail}</div>`}
   </article>`
 }
 function localReel(id, className, label, content, review) {

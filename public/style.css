@@ -1642,12 +1642,12 @@ dialog .previous-photo {
   align-content: start;
   background: var(--paper);
 }
-.couple-review > div { padding: 16px; }
+.couple-summary { padding: 16px; }
 .couple-link { display: block; }
 .couple-link h3 { margin-top: 0; }
 .couple-link h3 svg { flex-shrink: 0; }
-.couple-review img, .couple-review video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.couple-review img { aspect-ratio: 1; }
+.couple-photo { aspect-ratio: 1; }
+.couple-review video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .couple-review img[src$="sid-and-kamna-featured.webp"] { object-position: center top; }
 .couple-review img[src$="nikhil-and-megha-featured.webp"] { object-position: center 35%; }
 #reel-player { padding: 50px 12px 12px; text-align: center; border-radius: 12px; }
