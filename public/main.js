@@ -84,6 +84,7 @@ for (const button of document.querySelectorAll('[data-local-reel]')) {
     const poster = button.querySelector('img').src
     const label = button.getAttribute('aria-label')
     const { video: mp4, webm, instagramUrl, audioCredit } = button.dataset
+    const requiresPlay = button.hasAttribute('data-review-reel')
     const showUnavailable = () => {
       const cover = document.createElement('img')
       cover.src = poster
@@ -102,7 +103,7 @@ for (const button of document.querySelectorAll('[data-local-reel]')) {
     }
 
     const video = document.createElement('video')
-    video.controls = !instagramUrl
+    video.controls = !requiresPlay
     video.playsInline = true
     video.poster = poster
     video.setAttribute('aria-label', label)
@@ -119,7 +120,7 @@ for (const button of document.querySelectorAll('[data-local-reel]')) {
         // The native controls remain available if the browser blocks playback.
       })
     }
-    if (instagramUrl) {
+    if (requiresPlay) {
       const play = document.createElement('button')
       play.type = 'button'
       play.className = 'reel-play'
@@ -134,7 +135,7 @@ for (const button of document.querySelectorAll('[data-local-reel]')) {
     }
 
     reelPlayer.showModal()
-    if (!instagramUrl) playVideo()
+    if (!requiresPlay) playVideo()
   })
 }
 reelPlayer.querySelector('.reel-close').addEventListener('click', () => reelPlayer.close())

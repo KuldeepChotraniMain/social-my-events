@@ -18,13 +18,23 @@ export const reviews = projects.map(({ name, label, href, image }) => ({
 }))
 
 export const reviewReels = [
-  { id: 'DgkRXSvhH8G', image: '/images/ig-4.jpg', title: 'Rab Di Reet', audio: 'Original audio' },
+  {
+    id: 'DgkRXSvhH8G',
+    image: '/images/ig-4.jpg',
+    title: 'Rab Di Reet',
+    instagramUrl: 'https://www.instagram.com/reel/DgkRXSvhH8G/',
+    audio: 'Original audio',
+  },
   {
     id: 'DeZTlbATUoA',
     image: '/images/review-highlight.jpg',
     title: 'Client review',
+    instagramUrl: 'https://www.instagram.com/reel/DeZTlbATUoA/',
     audio: 'Hamza Malik, Zain Zohaib · Alfaaz',
   },
+  { id: 'client-review-6765', image: '/images/client-review-6765.webp', title: 'Client testimonial' },
+  { id: 'client-review-6766', image: '/images/client-review-6766.webp', title: 'Wedding testimonial' },
+  { id: 'client-review-6768', image: '/images/client-review-6768.webp', title: 'Wedding feedback' },
 ]
 
 export const reviewHighlight = 'https://www.instagram.com/stories/highlights/17850712923632547/'

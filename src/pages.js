@@ -107,8 +107,11 @@ function localReel(id, className, label, content, review) {
   const video = `/videos/reels/${id}`
   const mp4 = existsSync(new URL(`../public${video}.mp4`, import.meta.url)) ? ` data-video="${video}.mp4"` : ''
   const webm = existsSync(new URL(`../public${video}.webm`, import.meta.url)) ? ` data-webm="${video}.webm"` : ''
-  const details = review ? ` data-instagram-url="https://www.instagram.com/reel/${id}/" data-audio-credit="${escape(review.audio || '')}"` : ''
-  return `<button class="${className}" type="button" data-local-reel="${id}"${mp4}${webm}${details} aria-haspopup="dialog" aria-label="${escape(label)}">${content}</button>`
+  const reviewMarker = review ? ' data-review-reel' : ''
+  const details = review?.instagramUrl
+    ? ` data-instagram-url="${escape(review.instagramUrl)}" data-audio-credit="${escape(review.audio || '')}"`
+    : ''
+  return `<button class="${className}" type="button" data-local-reel="${id}"${mp4}${webm}${reviewMarker}${details} aria-haspopup="dialog" aria-label="${escape(label)}">${content}</button>`
 }
 
 function reviewReel(reel) {
